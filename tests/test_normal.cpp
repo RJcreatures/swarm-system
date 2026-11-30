@@ -8,8 +8,8 @@ int main() {
   commandLocal(MANUAL,{50,25},0,0,0,0,0,fakeMillis);
   tick();
   assert(motors[0].signedPwm>0 && motors[1].signedPwm>0);
-  assert(motors[0].signedPwm==motors[2].signedPwm);
-  assert(motors[1].signedPwm==motors[3].signedPwm);
+  static_assert(sizeof(motors)/sizeof(motors[0]) == 2);
+  assert(motors[0].pins.en == 25 && motors[1].pins.en == 33);
   assert(motors[0].signedPwm>motors[1].signedPwm);
   Packet p={};copyTelemetryToPacket(p);
   assert(!(p.flags & REAR_ENCODER_FLAG));
@@ -24,5 +24,5 @@ int main() {
   for(auto&m:motors)assert(m.signedPwm==0);
   commandLocal(MANUAL,{50,50},0,0,0,0,0,fakeMillis);tick();
   for(auto&m:motors)assert(m.signedPwm==0);
-  std::cout<<"PASS normal four-wheel open-loop, stop, reverse, no fake telemetry, reject autonomous goal\n";
+  std::cout<<"PASS normal two-channel open-loop, stop, reverse, no fake telemetry, reject autonomous goal\n";
 }
