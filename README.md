@@ -2,14 +2,14 @@
 
 **Two build variants | 2 masters + 6 slaves | 4 driven wheels per car | two-way ESP-NOW | phone web dashboard**
 
-> **Status:** Host-side simulations, source syntax checks with ESP32 API stubs, and dashboard JavaScript syntax tests pass. **Real ESP32 compilation and physical/wireless/motor testing have NOT yet been performed**. Do **not** call this hardware-verified or deploy unsupervised. Test with wheels elevated and a separate physical motor-power disconnect.
+> **Status:** The previous two-driver V4 revision passed host-side tests. The single-L298N revision changes the drive code and test assertions; fresh CI and hardware acceptance are required. **Real ESP32 compilation and physical/wireless/motor testing have NOT yet been performed**. Do **not** call this hardware-verified or deploy unsupervised. Test with wheels elevated and a separate physical motor-power disconnect.
 
 ## Choose your firmware
 
 | Version | Source directory | Encoder hardware | What the car can do |
 |---|---|---|---|
 | **A — No Encoders** | [`firmware/No_Encoders/SwarmRobot`](firmware/No_Encoders/SwarmRobot) | No encoder pins | Manual forward/reverse/turn, Follow/Mirror/Spin/Wave patterns, phone feedback for connection, ack, applied PWM/command and faults. **Cannot measure distance or speed.** |
-| **B — Rear Encoders** | [`firmware/Rear_Encoders/SwarmRobot`](firmware/Rear_Encoders/SwarmRobot) | One encoder A signal on each *rear* wheel (2 total per car) | Everything above plus rear-wheel PI speed tracking, estimated relative travel, distance and turn goals, left/right pulse and RPM telemetry and missing-encoder stall detection. Front motors copy the corresponding rear-side drive PWM and **are not speed-measured independently**. |
+| **B — Rear Encoders** | [`firmware/Rear_Encoders/SwarmRobot`](firmware/Rear_Encoders/SwarmRobot) | One encoder A signal on each *rear* wheel (2 total per car) | Everything above plus rear-wheel PI speed tracking, estimated relative travel, distance and turn goals, left/right pulse and RPM telemetry and missing-encoder stall detection. The rear encoder on each side controls that side’s single PWM channel; unencoded wheels are not independently measured. |
 
 Both versions use **the exact same V4 ESP-NOW packet format**, so you can mix the two car types. Flash *all eight* devices with V4; V2/V3 firmware cannot interoperate. **Drive N cm** and **Turn N degrees** work only if *every vehicle in the selected group* is encoder-equipped and online. You can operate a mixed group in manual mode.
 
@@ -33,22 +33,20 @@ The phone connects only to M1. M1 is also a driving car. M2 is also a driving ca
 
 ## Hardware assumptions — verify before applying power
 
-**Per four-wheel car:** one **classic ESP32-WROOM-32 DevKit** (not ESP32-C3/S3), four DC gear motors, **TWO L298N dual-channel modules** (front board A and rear board B), a motor battery, appropriately sized regulator for ESP32, a fuse and hardware motor-power cutoff. Variant B additionally requires two rear-wheel encoders with A pulse outputs. There are **16 L298N boards for all eight cars** if built as written.
+**Per car:** one classic ESP32-WROOM-32 DevKit, **ONE L298N dual-channel module**, one left and one right drive motor (or appropriately rated same-side motor pairs on a four-driven-wheel chassis), a suitable regulated low-voltage supply, fuse and independent motor-power cutoff. Variant B additionally uses one rear-wheel A encoder signal per side. Eight cars require **8 driver boards**.
 
-The L298N has two independently controlled H-bridge channels; a **single L298N is not four independent motor channels**. Do not parallel two motors on a channel without checking their **combined stall current**, wire sizing and actual driver's thermal limits; L298N boards often overheat under 4-wheel loads. A lower-loss modern driver may be a better hardware choice.
+**Important:** Two motors per channel can overload an L298N. Have your teacher verify the motor specifications, combined stall current per channel, actual module current rating, thermal limits and supply before connecting or powering any motor pair. If the pair exceeds the module rating, use a correctly rated driver; lowering PWM is not current protection. The software supports only two independently controlled sides, not independent front and rear control.
 
-### Identical L298N motor wiring on all eight cars
+### Wiring — one L298N per car
 
-**Remove ENA and ENB enable jumpers on BOTH L298N boards** to allow ESP32 PWM. Add a suitable ~10-kΩ pulldown on each enable line to keep the motors disabled during ESP32 boot. Each motor connects directly to its listed driver's `OUT1/2` or `OUT3/4` pair.
+See [the two illustrated wiring diagrams](docs/WIRING_DIAGRAMS.md).
 
-| Location / motor | Driver board | Enable pin | Direction pin 1 | Direction pin 2 |
-|---|---|---:|---:|---:|
-| Front left (FL) | A, channel A (`ENA/IN1/IN2`) | GPIO25 | GPIO26 | GPIO27 |
-| Front right (FR) | A, channel B (`ENB/IN3/IN4`) | GPIO33 | GPIO32 | GPIO23 |
-| Rear left (RL) | B, channel A (`ENA/IN1/IN2`) | GPIO18 | GPIO19 | GPIO13 |
-| Rear right (RR) | B, channel B (`ENB/IN3/IN4`) | GPIO17 | GPIO16 | GPIO14 |
+| Drive side | L298N channel | Enable / PWM | Direction 1 | Direction 2 | Motor output |
+|---|---|---|---|---|---|
+| Left | A | GPIO25 → ENA | GPIO26 → IN1 | GPIO27 → IN2 | OUT1 / OUT2 |
+| Right | B | GPIO33 → ENB | GPIO32 → IN3 | GPIO23 → IN4 | OUT3 / OUT4 |
 
-**Power and grounding:** join ESP32 GND, both L298N GNDs, encoder ground (if used), DC-DC ground and motor battery negative; feed motors from the appropriate motor power supply, **never from an ESP32 GPIO or its 3.3-V output**. Power ESP32 from USB or a correctly regulated input pin. **Do not connect arbitrary 5-V outputs to the ESP32 3.3-V pin.** Read your L298N board's `5V-EN` / regulator jumper instructions; modules vary. Size the fuse, battery, cables, and drivers for **measured motor stall current**, and add a physical motor-power cutoff usable without Wi-Fi.
+Remove ENA and ENB jumpers for PWM; use suitable enable pulldowns to GND to prevent floating inputs during startup. GPIO18, 19, 13, 17, 16 and 14 are no longer assigned to the driver. Disconnect power before wiring. The motor supply must suit the motors and module; use an approved regulated supply or USB for the ESP32 and a common ground between the ESP32, driver, motor supply and encoder circuits. Follow the exact module's logic supply/regulator jumper instructions. Never apply motor voltage to ESP32 pins. Have an experienced teacher check the power wiring and cutoff before testing with the wheels raised.
 
 ### Variant B: just TWO encoder connections per car
 
@@ -96,7 +94,7 @@ These are the three editable lines at the top of `RobotConfig.h`:
 | S5 | `Swarm::SLAVE` | 2 | 2 | M2 only |
 | S6 | `Swarm::SLAVE` | 2 | 3 | M2 only |
 
-Set `FL_PINS`, `FR_PINS`, `RL_PINS`, `RR_PINS` `invert` fields to `true` if a motor runs in the opposite physical direction for the logical forward command. The left/right signs must be checked with wheels elevated. NEVER change wiring with the battery on.
+Set `LEFT_PINS` or `RIGHT_PINS` `invert` to true if the corresponding drive side runs in the opposite physical direction. Invert applies to the entire side, not individual wheels. The left/right signs must be checked with wheels elevated. NEVER change wiring with the battery on.
 
 ## Start and operate the phone dashboard
 
@@ -122,14 +120,14 @@ static constexpr float EFFECTIVE_TRACK_WIDTH_MM = 165.0f;
 1. With motor **power physically disconnected**, keep the ESP32 and encoders supplied. View the target car's dashboard row and note **RL/RR counts**.
 2. Turn the **rear-left wheel exactly 10 complete wheel revolutions** by hand (not just the motor shaft). Subtract the initial RL count from the final RL count, divide by **10**. Repeat for RR. This firmware counts **rising edges of A only**. If they differ substantially, verify encoder wiring and reduction ratios; this shared single calibration constant assumes roughly equivalent left/right motors.
 3. Measure the actual wheel diameter or (better) loaded distance rolled by 10 wheel revolutions; replace `WHEEL_DIAMETER_MM` with the equivalent rolling diameter.
-4. Verify the front and rear motors on each side physically rotate in the same forward direction, and check rear pulses actually increase while powered. If a rear counter stays zero or changes erratically, **do not drive on the ground**.
+4. Verify that the driven wheels on each side physically rotate in the same forward direction, and check rear pulses actually increase while powered. If a rear counter stays zero or changes erratically, **do not drive on the ground**.
 5. With wheels on stands, drive slowly and inspect measured RL/RR RPM. Adjust PI values (`PID_KP`, `PID_KI`) and feedforward (`PWM_STATIC`, `PWM_PER_RPM`) conservatively for your actual motors, supply and gearing. Never assume example values are tuned.
 6. On a large clear level floor, test **Drive 20 cm**, measure distance with a tape and adjust calibration. Then test **Turn 45°**; a turn command uses an approximate track width, so adjust `EFFECTIVE_TRACK_WIDTH_MM` based on measured result and retest both directions. Keep a safe distance between cars.
 7. Reflash the changed config to that car, then repeat across cars. **Two rear encoders do not detect slip on unencoded front wheels or car-to-car distances.**
 
 ## Physical acceptance checklist (perform before a group run)
 
-- [ ] Both motor drivers stay disabled while ESP32 boots or resets; external enable pulldowns and physical cutoff work.
+- [ ] Both driver channels stay disabled while ESP32 boots or resets; external enable pulldowns and physical cutoff work.
 - [ ] Each wheel rotates in the correct logical forward/reverse direction with the vehicle raised; driver/motors do not overheat.
 - [ ] Each car shows the correct role/group/ID/firmware variant in serial output; exactly eight unique identities exist.
 - [ ] Phone loads dashboard, each M1/M2/S1–S6 eventually appears online, and status ages refresh.
@@ -151,7 +149,7 @@ static constexpr float EFFECTIVE_TRACK_WIDTH_MM = 165.0f;
 | ESP32 not found as a serial port | Use a data USB cable, install CP210x/CH340 driver appropriate to board, and check port permissions. |
 | Phone cannot see SSID | Did you flash **M1 ROOT** (group 1, ID 0)? Confirm Serial Monitor and AP password length ≥8. |
 | M2/slaves offline | All V4, same channel 6, correct ID/role, sufficient shared ground/clean power, close physical distance, check 115200 Serial Monitor. |
-| Robot moves backward for Forward | Invert the corresponding motor in `RobotConfig.h` (or reverse its two motor leads with power removed). |
+| Robot moves backward for Forward | Invert the corresponding drive side in `RobotConfig.h` (or reverse its two motor leads with power removed). |
 | Motors start at reboot | ENA/ENB jumpers still installed or EN inputs floating. Add safe pulldowns and physical motor disconnect. |
 | Motor won't start or driver overheats | Check supply, battery sag, wiring, stall current and driver capacity. L298N can be unsuitable for high-current motors. |
 | Encoder always zero / wrong RPM | Verify only rear-wheel A outputs connect to GPIO34/35 at 3.3-V logic, proper supply, common GND, needed pull-ups, wheel vs motor shaft revolution count. |
