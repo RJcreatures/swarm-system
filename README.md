@@ -4,6 +4,13 @@
 
 > **Status:** The previous two-driver V4 revision passed host-side tests. The single-L298N revision changes the drive code and test assertions; fresh CI and hardware acceptance are required. **Real ESP32 compilation and physical/wireless/motor testing have NOT yet been performed**. Do **not** call this hardware-verified or deploy unsupervised. Test with wheels elevated and a separate physical motor-power disconnect.
 
+
+## Step 1 — Command-based map (no encoders)
+
+Start here if your robot does not have wheel encoders yet: [Step 1 setup guide](firmware/Step1_Command_Map/README.md) · [Arduino sketch and embedded UI](firmware/Step1_Command_Map/CommandMap).
+
+This separate prototype supports a single driving ESP32 or a two-ESP32 gateway/robot pair over ESP-NOW. Its live map, heading and distance are **command/time-model estimates, not measured motion**. The Step 1 wire protocol is separate from V4; do not mix the two. Host checks passed; real ESP32 compilation and physical acceptance remain unverified. The V4 swarm firmware below is unchanged.
+
 ## Choose your firmware
 
 | Version | Source directory | Encoder hardware | What the car can do |
