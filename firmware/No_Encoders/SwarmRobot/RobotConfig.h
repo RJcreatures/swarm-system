@@ -28,13 +28,13 @@ static constexpr uint16_t PWM_HZ = 2000;
 static constexpr uint8_t PWM_RESOLUTION = 8;
 
 // CLASSIC ESP32 DevKit GPIOs; not a pin map for ESP32-C3/S3/etc.
-// One motor per L298N channel; TWO L298N modules per 4-wheel car.
-// L298N A = front-left + front-right; L298N B = rear-left + rear-right.
+// ONE L298N module: channel A = left drive; channel B = right drive.
+// One motor per side, or a matched same-side pair ONLY if its combined
+// stall current and driver thermal limits are verified by a teacher.
+// No independent front/rear motor control. Invert applies to an entire side.
 struct MotorPins { uint8_t en, in1, in2; bool invert; };
-static constexpr MotorPins FL_PINS = {25, 26, 27, false};
-static constexpr MotorPins FR_PINS = {33, 32, 23, false};
-static constexpr MotorPins RL_PINS = {18, 19, 13, false};
-static constexpr MotorPins RR_PINS = {17, 16, 14, false};
+static constexpr MotorPins LEFT_PINS = {25, 26, 27, false};
+static constexpr MotorPins RIGHT_PINS = {33, 32, 23, false};
 
 // Keep modest speeds until motor rotation and current draw are verified.
 static constexpr uint32_t PHONE_DEADMAN_MS = 550;
