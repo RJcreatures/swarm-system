@@ -1,4 +1,10 @@
-# V4 software audit — 24 November 2026
+# Current revision — one L298N per car (30 November 2026)
+
+The motor controller now has exactly two physical drive channels, left and right. Encoder indices 2/3 still represent the rear wheels in the unchanged V4 protocol. Both variants and the normal/rear host tests were updated. Previous test evidence below is historical and does not establish that this new revision passes; rerun CI and complete the physical acceptance checklist. Combined motor current and thermal suitability of a single L298N have not been verified. See the current README and wiring diagrams for the revised hardware.
+
+---
+
+# Historical audit: two-driver V4 — 24 November 2026
 
 ## Scope
 
