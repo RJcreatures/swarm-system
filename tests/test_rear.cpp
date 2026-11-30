@@ -11,8 +11,8 @@ int main() {
   assert(initMotors()); initEncoders(); fakeMillis=20000;
   commandLocal(MANUAL,{35,35},0,0,0,0,0,fakeMillis);
   tick(); assert(motion.state==RUNNING);
-  assert(motors[0].signedPwm==motors[2].signedPwm);
-  assert(motors[1].signedPwm==motors[3].signedPwm);
+  static_assert(sizeof(motors)/sizeof(motors[0]) == 2);
+  assert(motors[0].signedPwm > 0 && motors[1].signedPwm > 0);
   for(int i=0;i<5;i++)tick(3,3);
   assert(wheelOdomTicks[2]==15 && wheelOdomTicks[3]==15);
   assert(wheelOdomTicks[0]==0 && wheelOdomTicks[1]==0);
@@ -52,5 +52,5 @@ int main() {
   for(auto&m:motors)assert(m.signedPwm==0);
   commandLocal(MANUAL,{30,30},0,0,0,0,0,fakeMillis);
   assert(motion.state==ERROR);
-  std::cout<<"PASS two-rear-encoder PI, front matching, telemetry, capability gating, goal dedupe, stall latch\n";
+  std::cout<<"PASS two-rear-encoder PI, two-channel drive, telemetry, capability gating, goal dedupe, stall latch\n";
 }
