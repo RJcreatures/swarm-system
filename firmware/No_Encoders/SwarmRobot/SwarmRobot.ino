@@ -11,7 +11,8 @@
  *
  * Two compatible builds: open-loop without encoders OR rear-left/rear-right
  * single-channel encoders, rear-wheel PI speed loops and relative goals.
- * Front wheels follow the corresponding rear-side PWM. No global positioning.
+ * ONE L298N, two physical drive channels (left/right). No global positioning.
+ * Rear encoder signals measure the corresponding side; front wheels are not sensed.
  *
  * Test with all wheels OFF THE GROUND and with hardware motor-power cutoffs.
  */
@@ -49,9 +50,10 @@ struct Motor {
   int8_t lastDirection;
   int16_t signedPwm;        // logical PWM command, not encoder feedback
 };
-Motor motors[4] = {
-  {FL_PINS, 0, 0}, {FR_PINS, 0, 0}, {RL_PINS, 0, 0}, {RR_PINS, 0, 0}
+Motor motors[2] = {
+  {LEFT_PINS, 0, 0}, {RIGHT_PINS, 0, 0}
 };
+static_assert(sizeof(motors) / sizeof(motors[0]) == 2, "One L298N requires two channels");
 int8_t appliedLeft = 0, appliedRight = 0;
 
 // Single-channel encoder: counts increase on rising edges. Direction is INFERRED
@@ -266,7 +268,7 @@ static void updateMotorController(uint32_t now) {
     uint32_t edges = counts[side] - encoderSample[idx];
     encoderSample[idx] = counts[side];
     // With a single A channel direction is INFERRED from commanded PWM.
-    const int sign = (motors[idx].signedPwm > 0) - (motors[idx].signedPwm < 0);
+    const int sign = (motors[side].signedPwm > 0) - (motors[side].signedPwm < 0);
     if (edges && sign) {
       wheelOdomTicks[idx] += sign * (int32_t)edges;
       encoderLastRise[idx] = now;
@@ -295,7 +297,6 @@ static void updateMotorController(uint32_t now) {
   int32_t progressSum = 0;
   for (uint8_t side = 0; side < 2; ++side) {
     const uint8_t rear = side + 2;
-    const uint8_t front = side;
     float targetRpm = 0;
     int demand = side == 0 ? motion.manualLeft : motion.manualRight;
 #if SWARM_REAR_ENCODERS
@@ -317,7 +318,7 @@ static void updateMotorController(uint32_t now) {
       }
     }
     if (fabsf(targetRpm) < 0.5f) {
-      setMotor(motors[front], 0); setMotor(motors[rear], 0);
+      setMotor(motors[side], 0);
       pidIntegral[rear] = 0;
       continue;
     }
@@ -327,9 +328,9 @@ static void updateMotorController(uint32_t now) {
                  PID_KP * speedError + PID_KI * pidIntegral[rear];
     const int pwm = constrain((int)lroundf(duty), 0, 240);
     const int direction = targetRpm > 0 ? 1 : -1;
-    if (motors[rear].signedPwm != 0 &&
-        (motors[rear].signedPwm > 0) != (targetRpm > 0)) {
-      setMotor(motors[front], 0); setMotor(motors[rear], 0);
+    if (motors[side].signedPwm != 0 &&
+        (motors[side].signedPwm > 0) != (targetRpm > 0)) {
+      setMotor(motors[side], 0);
       pidIntegral[rear] = 0;
       encoderLastRise[rear] = now; // one controller cycle coast before reversal
       continue;
@@ -337,18 +338,22 @@ static void updateMotorController(uint32_t now) {
     if (pwm >= 70 && (uint32_t)(now - encoderLastRise[rear]) > ENCODER_STALL_MS) {
       failMotion(ENCODER_STALL); return;
     }
-    setMotor(motors[front], (int16_t)(direction * pwm));
-    setMotor(motors[rear], (int16_t)(direction * pwm));
+    setMotor(motors[side], (int16_t)(direction * pwm));
 #else
     // Without encoders only PWM can be commanded. No measured RPM/odometry.
     if (demand == 0) {
-      setMotor(motors[front], 0); setMotor(motors[rear], 0);
+      setMotor(motors[side], 0);
     } else {
       const int pwm = OPEN_LOOP_PWM_MIN + abs(demand) *
           (OPEN_LOOP_PWM_MAX - OPEN_LOOP_PWM_MIN) / 100;
       const int signedPwm = (demand > 0 ? 1 : -1) * pwm;
-      setMotor(motors[front], signedPwm);
-      setMotor(motors[rear], signedPwm);
+      // Coast one controller cycle before changing direction.
+      if (motors[side].signedPwm != 0 &&
+          (motors[side].signedPwm > 0) != (signedPwm > 0)) {
+        setMotor(motors[side], 0);
+        continue;
+      }
+      setMotor(motors[side], signedPwm);
     }
 #endif
   }
@@ -362,8 +367,8 @@ static void updateMotorController(uint32_t now) {
     }
   }
 #endif
-  appliedLeft = (int8_t)((motors[0].signedPwm + motors[2].signedPwm) * 100 / 510);
-  appliedRight = (int8_t)((motors[1].signedPwm + motors[3].signedPwm) * 100 / 510);
+  appliedLeft = (int8_t)(motors[0].signedPwm * 100 / 255);
+  appliedRight = (int8_t)(motors[1].signedPwm * 100 / 255);
 }
 static void copyTelemetryToPacket(Packet &p) {
 #if SWARM_REAR_ENCODERS
