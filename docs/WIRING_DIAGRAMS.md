@@ -1,18 +1,29 @@
-# Swarm V4 — wiring diagrams
+# V4 — one L298N per car
 
-These diagrams match the GPIO constants in both V4 `RobotConfig.h` files. Use the same connections on each of the eight cars, choosing the appropriate firmware variant.
+Both firmware variants now use two motor channels on one L298N. The diagrams are functional pin maps; actual module pin locations may differ.
 
 ## A — No encoders
 
-![Motor wiring without encoders](no-encoders.svg)
+![One L298N without encoders](no-encoders.svg)
 
 ## B — Two rear encoders
 
-![Motor wiring with rear encoders](rear-encoders.svg)
+![One L298N with rear encoders](rear-encoders.svg)
 
-## Notes
+| ESP32 | L298N terminal |
+|---|---|
+| GPIO25 | ENA |
+| GPIO26 | IN1 |
+| GPIO27 | IN2 |
+| GPIO33 | ENB |
+| GPIO32 | IN3 |
+| GPIO23 | IN4 |
+| GND | GND |
 
-- Both versions use a classic ESP32 DevKit and two L298N modules per car. This is a functional pin map, not a drawing of actual pin positions.
-- GPIO34/35 require 3.3 V-safe encoder signals. Encoder supply voltage, wire colors and level shifting depend on the actual encoder datasheet.
-- Confirm the driver module's logic-power jumper configuration and the motor supply, fuse and cutoff ratings with an experienced teacher. Disconnect power before wiring and bench-test with wheels elevated.
-- The pin mapping was checked against the repository; the physical hardware has not been tested.
+Channel A drives the left side (OUT1/OUT2); channel B drives the right side (OUT3/OUT4). One motor per side is shown. If the car has four motors, a teacher must verify the combined stall current of each same-side pair and the module's current/thermal ratings before any pair is connected. No independent front/rear control.
+
+Rear encoder A inputs are GPIO34 (left) and GPIO35 (right), with 3.3 V-safe signals and shared ground. Open-collector outputs require suitable external pull-ups to 3.3 V; 5 V push-pull outputs require level translation. Encoder supply depends on the sensor datasheet.
+
+Remove ENA/ENB jumpers for PWM. Use enable pulldowns, a correctly rated motor supply, separate regulated ESP32 power, common ground and an independent motor-power cutoff. Follow the exact module's logic supply jumper instructions. Disconnect power before wiring; have a teacher verify the circuit and test on stands.
+
+See [installation and calibration guide](../README.md). This pin map matches the revised source but has not been tested on physical hardware.
