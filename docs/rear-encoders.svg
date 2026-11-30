@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-label="ESP32 four wheel wiring diagram">
+<rect width="1440" height="1120" fill="#f4f7fa"/>
+<rect width="1440" height="110" fill="#17273c"/>
+<text x="36" y="43" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#9cc7ee" text-anchor="start">SWARM SYSTEM  /  V4 HARDWARE</text>
+<text x="36" y="82" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#ffffff" text-anchor="start">Version B — Two rear-wheel encoders</text>
+<text x="1402" y="44" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff" text-anchor="end">PER CAR  •  M1 / M2 / S1–S6</text>
+<text x="1402" y="77" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#d5e2ee" text-anchor="end">Classic ESP32 + 2 × L298N</text>
+<text x="40" y="145" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17273c" text-anchor="start">01   Motor control and output wiring</text>
+<rect x="40" y="170" width="300" height="455" rx="12" fill="#e7f0fb" stroke="#80a5ce" stroke-width="2"/>
+<text x="190" y="204" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#17273c" text-anchor="middle">ESP32 DevKit</text>
+<rect x="560" y="170" width="330" height="220" rx="12" fill="#fff8e9" stroke="#d7a852" stroke-width="2"/>
+<text x="580" y="203" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17273c" text-anchor="start">L298N A  •  FRONT</text>
+<rect x="560" y="405" width="330" height="220" rx="12" fill="#fff8e9" stroke="#d7a852" stroke-width="2"/>
+<text x="580" y="438" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17273c" text-anchor="start">L298N B  •  REAR</text>
+<text x="61" y="234" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#17273c" text-anchor="start">Front left (FL)</text>
+<text x="315" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="end">GPIO25</text>
+<line x1="340" y1="245" x2="560" y2="245" stroke="#276bc2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="245" r="4" fill="#276bc2"/>
+<circle cx="560" cy="245" r="4" fill="#276bc2"/>
+<text x="578" y="250" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="start">ENA</text>
+<text x="315" y="268" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="end">GPIO26</text>
+<line x1="340" y1="263" x2="560" y2="263" stroke="#00847e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="263" r="4" fill="#00847e"/>
+<circle cx="560" cy="263" r="4" fill="#00847e"/>
+<text x="578" y="268" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="start">IN1</text>
+<text x="315" y="286" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="end">GPIO27</text>
+<line x1="340" y1="281" x2="560" y2="281" stroke="#8752ac" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="281" r="4" fill="#8752ac"/>
+<circle cx="560" cy="281" r="4" fill="#8752ac"/>
+<text x="578" y="286" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="start">IN2</text>
+<rect x="1100" y="228" width="300" height="64" rx="10" fill="#ffffff" stroke="#aab9c9" stroke-width="2"/>
+<text x="1121" y="253" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17273c" text-anchor="start">Front left (FL)</text>
+<text x="1121" y="275" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">DC gearmotor</text>
+<text x="870" y="256" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT1</text>
+<line x1="890" y1="251" x2="1100" y2="251" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="251" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="251" r="4" fill="#9c4b21"/>
+<text x="870" y="275" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT2</text>
+<line x1="890" y1="270" x2="1100" y2="270" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="270" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="270" r="4" fill="#9c4b21"/>
+<text x="61" y="314" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#17273c" text-anchor="start">Front right (FR)</text>
+<text x="315" y="330" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="end">GPIO33</text>
+<line x1="340" y1="325" x2="560" y2="325" stroke="#276bc2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="325" r="4" fill="#276bc2"/>
+<circle cx="560" cy="325" r="4" fill="#276bc2"/>
+<text x="578" y="330" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="start">ENB</text>
+<text x="315" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="end">GPIO32</text>
+<line x1="340" y1="343" x2="560" y2="343" stroke="#00847e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="343" r="4" fill="#00847e"/>
+<circle cx="560" cy="343" r="4" fill="#00847e"/>
+<text x="578" y="348" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="start">IN3</text>
+<text x="315" y="366" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="end">GPIO23</text>
+<line x1="340" y1="361" x2="560" y2="361" stroke="#8752ac" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="361" r="4" fill="#8752ac"/>
+<circle cx="560" cy="361" r="4" fill="#8752ac"/>
+<text x="578" y="366" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="start">IN4</text>
+<rect x="1100" y="308" width="300" height="64" rx="10" fill="#ffffff" stroke="#aab9c9" stroke-width="2"/>
+<text x="1121" y="333" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17273c" text-anchor="start">Front right (FR)</text>
+<text x="1121" y="355" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">DC gearmotor</text>
+<text x="870" y="336" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT3</text>
+<line x1="890" y1="331" x2="1100" y2="331" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="331" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="331" r="4" fill="#9c4b21"/>
+<text x="870" y="355" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT4</text>
+<line x1="890" y1="350" x2="1100" y2="350" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="350" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="350" r="4" fill="#9c4b21"/>
+<text x="61" y="469" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#17273c" text-anchor="start">Rear left (RL)</text>
+<text x="315" y="485" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="end">GPIO18</text>
+<line x1="340" y1="480" x2="560" y2="480" stroke="#276bc2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="480" r="4" fill="#276bc2"/>
+<circle cx="560" cy="480" r="4" fill="#276bc2"/>
+<text x="578" y="485" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="start">ENA</text>
+<text x="315" y="503" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="end">GPIO19</text>
+<line x1="340" y1="498" x2="560" y2="498" stroke="#00847e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="498" r="4" fill="#00847e"/>
+<circle cx="560" cy="498" r="4" fill="#00847e"/>
+<text x="578" y="503" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="start">IN1</text>
+<text x="315" y="521" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="end">GPIO13</text>
+<line x1="340" y1="516" x2="560" y2="516" stroke="#8752ac" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="516" r="4" fill="#8752ac"/>
+<circle cx="560" cy="516" r="4" fill="#8752ac"/>
+<text x="578" y="521" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="start">IN2</text>
+<rect x="1100" y="463" width="300" height="64" rx="10" fill="#ffffff" stroke="#aab9c9" stroke-width="2"/>
+<text x="1121" y="488" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17273c" text-anchor="start">Rear left (RL)</text>
+<text x="1121" y="510" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">DC gearmotor</text>
+<text x="870" y="491" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT1</text>
+<line x1="890" y1="486" x2="1100" y2="486" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="486" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="486" r="4" fill="#9c4b21"/>
+<text x="870" y="510" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT2</text>
+<line x1="890" y1="505" x2="1100" y2="505" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="505" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="505" r="4" fill="#9c4b21"/>
+<text x="61" y="549" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#17273c" text-anchor="start">Rear right (RR)</text>
+<text x="315" y="565" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="end">GPIO17</text>
+<line x1="340" y1="560" x2="560" y2="560" stroke="#276bc2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="560" r="4" fill="#276bc2"/>
+<circle cx="560" cy="560" r="4" fill="#276bc2"/>
+<text x="578" y="565" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#276bc2" text-anchor="start">ENB</text>
+<text x="315" y="583" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="end">GPIO16</text>
+<line x1="340" y1="578" x2="560" y2="578" stroke="#00847e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="578" r="4" fill="#00847e"/>
+<circle cx="560" cy="578" r="4" fill="#00847e"/>
+<text x="578" y="583" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#00847e" text-anchor="start">IN3</text>
+<text x="315" y="601" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="end">GPIO14</text>
+<line x1="340" y1="596" x2="560" y2="596" stroke="#8752ac" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="340" cy="596" r="4" fill="#8752ac"/>
+<circle cx="560" cy="596" r="4" fill="#8752ac"/>
+<text x="578" y="601" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#8752ac" text-anchor="start">IN4</text>
+<rect x="1100" y="543" width="300" height="64" rx="10" fill="#ffffff" stroke="#aab9c9" stroke-width="2"/>
+<text x="1121" y="568" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#17273c" text-anchor="start">Rear right (RR)</text>
+<text x="1121" y="590" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">DC gearmotor</text>
+<text x="870" y="571" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT3</text>
+<line x1="890" y1="566" x2="1100" y2="566" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="566" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="566" r="4" fill="#9c4b21"/>
+<text x="870" y="590" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#9c4b21" text-anchor="end">OUT4</text>
+<line x1="890" y1="585" x2="1100" y2="585" stroke="#9c4b21" stroke-width="3" stroke-linecap="round"/>
+<circle cx="890" cy="585" r="4" fill="#9c4b21"/>
+<circle cx="1100" cy="585" r="4" fill="#9c4b21"/>
+<text x="40" y="651" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#526579" text-anchor="start">Blue = enable/PWM    •    Teal + purple = direction signals    •    Brown = motor leads (two per motor)</text>
+<text x="40" y="692" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17273c" text-anchor="start">02   Rear encoder signals</text>
+<rect x="40" y="709" width="675" height="100" rx="12" fill="#e7f4ef" stroke="#78b6a6" stroke-width="2"/>
+<text x="58" y="739" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17273c" text-anchor="start">Rear-left encoder A</text>
+<text x="58" y="775" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17273c" text-anchor="start">A output</text>
+<line x1="204" y1="768" x2="460" y2="768" stroke="#00847e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="204" cy="768" r="4" fill="#00847e"/>
+<circle cx="460" cy="768" r="4" fill="#00847e"/>
+<text x="475" y="775" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00847e" text-anchor="start">GPIO34</text>
+<rect x="740" y="709" width="675" height="100" rx="12" fill="#e7f4ef" stroke="#78b6a6" stroke-width="2"/>
+<text x="758" y="739" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#17273c" text-anchor="start">Rear-right encoder A</text>
+<text x="758" y="775" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17273c" text-anchor="start">A output</text>
+<line x1="904" y1="768" x2="1160" y2="768" stroke="#00847e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="904" cy="768" r="4" fill="#00847e"/>
+<circle cx="1160" cy="768" r="4" fill="#00847e"/>
+<text x="1175" y="775" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#00847e" text-anchor="start">GPIO35</text>
+<text x="40" y="832" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#17273c" text-anchor="start">3.3 V-safe A signals only. VCC per sensor datasheet; common GND. Open-collector: 4.7–10 kΩ pull-up to 3.3 V.</text>
+<text x="40" y="855" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#17273c" text-anchor="start">GPIO34/35 have no internal pull-ups. 5 V push-pull requires level translation; channel B is unused.</text>
+<text x="40" y="890" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#17273c" text-anchor="start">03   Power and grounding — functional overview</text>
+<rect x="40" y="907" width="1360" height="145" rx="12" fill="#ffffff" stroke="#c2cdd9" stroke-width="2"/>
+<text x="60" y="935" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#a13c35" text-anchor="start">Motor supply → rated fuse + physical cutoff → VS of both L298N modules</text>
+<text x="60" y="964" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17273c" text-anchor="start">Regulated ESP32 supply / USB → ESP32   •   L298N logic supply per exact module documentation</text>
+<text x="60" y="993" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" fill="#17273c" text-anchor="start">Common GND: motor supply negative, ESP32, both L298N modules, encoder and regulator grounds.</text>
+<text x="60" y="1022" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#17273c" text-anchor="start">Remove ENA/ENB jumpers; add ~10 kΩ EN-to-GND pulldowns. Never feed motor voltage into ESP32.</text>
+<text x="40" y="1081" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#a13c35" text-anchor="start">Verify terminal labels and ratings with a teacher. Disconnect power before wiring; bench-test with wheels raised.</text>
+<text x="40" y="1107" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#526579" text-anchor="start">Functional wiring reference, not physical pin placement. Verified against V4 RobotConfig.h; not hardware-tested.</text>
+</svg>
