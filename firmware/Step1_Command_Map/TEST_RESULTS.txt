@@ -1,0 +1,6 @@
+PASS motion model: forward, right/left turns, reverse, cancel, home, timer rollover, packet validation
+PASS role 0 syntax against host API stubs (not Arduino board compile)
+PASS role 1 syntax against host API stubs (not Arduino board compile)
+PASS role 2 syntax against host API stubs (not Arduino board compile)
+PASS simulated receiver: handshake, duplicate suppression, watchdog cancellation, STOP, home
+PASS dashboard JavaScript syntax
