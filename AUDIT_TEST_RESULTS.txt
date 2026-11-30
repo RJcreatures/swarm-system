@@ -1,3 +1,6 @@
+HISTORICAL RESULTS ONLY — previous two-driver V4 revision.
+Single-L298N revision requires a fresh run of tests/run_checks.sh and actual Arduino-ESP32 compilation.
+
 PASS V4 packet validation, sequence, four patterns, relative goals
 PASS No_Encoders host-stub syntax
 PASS Rear_Encoders host-stub syntax
